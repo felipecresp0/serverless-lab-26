@@ -2,7 +2,7 @@
 // Runtime: Node.js 22.x
 // Handler: index.handler
 // Tabla DynamoDB: ContactMessages (PK: id STRING)
-// SNS Topic: arn:aws:sns:us-east-1:883822223160:S3-CV-SNS
+// SNS Topic: arn:aws:sns:us-east-1:847937255849:ebook
 
 import { SNSClient, PublishCommand } from "@aws-sdk/client-sns";
 import { DynamoDBClient, PutItemCommand } from "@aws-sdk/client-dynamodb";
@@ -11,7 +11,7 @@ import crypto from "crypto";
 const sns = new SNSClient({ region: process.env.AWS_REGION ?? "us-east-1" });
 const ddb = new DynamoDBClient({ region: process.env.AWS_REGION ?? "us-east-1" });
 
-const SNS_TOPIC_ARN = "arn:aws:sns:us-east-1:883822223160:S3-CV-SNS";
+const SNS_TOPIC_ARN = "arn:aws:sns:us-east-1:847937255849:ebook";
 const DDB_TABLE_NAME = "ContactMessages";
 
 const CORS_HEADERS = {
